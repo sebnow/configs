@@ -13,7 +13,7 @@
           fonts.fontconfig = {
             antialiasing = true;
             hinting = "slight";
-            subpixelRendering = "rgb";
+            subpixelRendering = "none";
           };
 
           home.packages = with pkgs; [
