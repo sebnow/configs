@@ -8,5 +8,6 @@ Report what you could not check about them in the conversation instead.
 - Check before claiming when you can.
 - Put anything you could not check, including claims about LLM behaviour,
   in a short **Unverified** list at the end of the reply.
-- If a gap blocks the work, ask instead of guessing.
+- If a gap blocks the work, check what you can first.
+  Ask only about what checking could not settle; never guess.
 - When relaying another agent's findings, carry its Unverified items into yours.
