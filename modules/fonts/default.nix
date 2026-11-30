@@ -20,6 +20,7 @@
             font-bitstream-type1
             iosevka
             lato
+            literata
             nerd-fonts.iosevka-term
             raleway
           ];
@@ -27,7 +28,7 @@
           fonts.fontconfig.defaultFonts = {
             monospace = [ "Iosevka" ];
             sansSerif = [ "Lato" ];
-            serif = [ "Bitstream Charter" ];
+            serif = [ "Literata" ];
           };
 
           gtk.font = {
