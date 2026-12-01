@@ -15,6 +15,7 @@ in
           homeManager.gnome
           homeManager.go
           homeManager.hex
+          homeManager.inkling
           homeManager.ipfs
           homeManager.mdbase-tasknotes
           homeManager.neovim
