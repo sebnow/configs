@@ -1,11 +1,16 @@
-{ ... }:
+{ config, ... }:
+let
+  inherit (config.flake.modules) homeManager;
+in
 {
   flake.modules.homeManager.obsidian =
     { config, pkgs, ... }:
     let
-      obsidian = if pkgs.stdenv.isLinux then config.lib.nixGL.wrap pkgs.obsidian else pkgs.obsidian;
+      obsidian = config.lib.nixGL.wrapLean pkgs.obsidian;
     in
     {
+      imports = [ homeManager.nixgl ];
+
       home.packages = [ obsidian ];
 
       xdg.dataFile."applications/obsidian.desktop".text = ''

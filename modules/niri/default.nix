@@ -1,4 +1,7 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
+let
+  inherit (config.flake.modules) homeManager;
+in
 {
   perSystem =
     { pkgs, ... }:
@@ -32,14 +35,15 @@
       '';
     in
     {
+      imports = [ homeManager.nixgl ];
+
       programs.noctalia = {
         enable = true;
         # noctalia-shell uses Qt/OpenGL (quickshell). On non-NixOS, the Nix-packaged
         # libglvnd cannot find EGL without nixGL injecting LD_LIBRARY_PATH and
         # __EGL_VENDOR_LIBRARY_FILENAMES. Wrap the package so the spawn-at-startup
         # entry in config.kdl resolves to the nixGL wrapper via PATH.
-        package =
-          if config.targets.genericLinux.enable then config.lib.nixGL.wrap pkgs.noctalia else pkgs.noctalia;
+        package = config.lib.nixGL.wrapLean pkgs.noctalia;
         settings = {
           bar.default = {
             auto_hide = true;

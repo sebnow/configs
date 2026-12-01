@@ -1,4 +1,7 @@
-{ ... }:
+{ config, ... }:
+let
+  inherit (config.flake.modules) homeManager;
+in
 {
   flake.modules.homeManager.terminals =
     {
@@ -11,6 +14,8 @@
       ghosttyCfg = config.programs.ghostty;
     in
     {
+      imports = [ homeManager.nixgl ];
+
       options.programs.ghostty.isDefault = lib.mkEnableOption "as the default terminal";
 
       config = lib.mkMerge [
@@ -20,13 +25,7 @@
           catppuccin.ghostty.enable = false;
 
           programs.ghostty = {
-            package =
-              if pkgs.stdenv.isDarwin then
-                null
-              else if config.targets.genericLinux.enable then
-                config.lib.nixGL.wrap pkgs.ghostty
-              else
-                pkgs.ghostty;
+            package = if pkgs.stdenv.isDarwin then null else config.lib.nixGL.wrapLean pkgs.ghostty;
             settings = {
               font-size = if pkgs.stdenv.isDarwin then 14 else 12;
               font-family = "IosevkaTerm NF";
@@ -56,7 +55,7 @@
             text =
               let
                 unwrappedGhostty = pkgs.ghostty;
-                wrappedGhostty = config.lib.nixGL.wrap pkgs.ghostty;
+                wrappedGhostty = config.lib.nixGL.wrapLean pkgs.ghostty;
               in
               builtins.replaceStrings [ "${unwrappedGhostty}/bin/ghostty" ] [ "${wrappedGhostty}/bin/ghostty" ] (
                 builtins.readFile "${unwrappedGhostty}/share/systemd/user/app-com.mitchellh.ghostty.service"
