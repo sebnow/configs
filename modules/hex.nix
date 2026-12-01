@@ -20,6 +20,19 @@ in
 
       home.packages = [ hex ];
 
+      # Hex pastes by sending Ctrl+V, which terminals such as Ghostty don't
+      # bind; Ctrl+Shift+V pastes in terminals and in most other apps.
+      # `settings apply` keeps settings not named here.
+      home.activation.hexSettings = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
+        lib.hm.dag.entryAfter [ "reloadSystemd" ] ''
+          if ! run ${lib.getExe hex} settings apply ${
+            (pkgs.formats.json { }).generate "hex-settings.json" { paste_with_shift = true; }
+          }; then
+            warnEcho "Hex didn't apply its settings; see the message above."
+          fi
+        ''
+      );
+
       # Mirrors the unit Hex's own Linux packages ship.
       systemd.user.services.hex = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         Unit = {
