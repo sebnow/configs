@@ -31,6 +31,7 @@
     md = {
       url = "github:sebnow/md";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
     };
     remark-nvim = {
       url = "github:sebnow/remark.nvim";
