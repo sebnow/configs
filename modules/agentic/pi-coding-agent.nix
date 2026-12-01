@@ -3,7 +3,7 @@
   flake.modules.homeManager.agentic =
     { pkgs, config, ... }:
     let
-      piThemes = inputs.pi-coding-agent-catppuccin.packages.${pkgs.system}.default;
+      piThemes = inputs.pi-coding-agent-catppuccin.packages.${pkgs.stdenv.hostPlatform.system}.default;
     in
     {
       home.packages = [ pkgs.pi-coding-agent ];

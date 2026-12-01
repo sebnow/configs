@@ -23,16 +23,17 @@ in
         catppuccin.ghostty.enable = false;
 
         programs.ghostty = {
-          package = if pkgs.stdenv.isDarwin then null else config.lib.nixGL.wrapLean pkgs.ghostty;
+          package =
+            if pkgs.stdenv.hostPlatform.isDarwin then null else config.lib.nixGL.wrapLean pkgs.ghostty;
           settings = {
-            font-size = if pkgs.stdenv.isDarwin then 14 else 12;
+            font-size = if pkgs.stdenv.hostPlatform.isDarwin then 14 else 12;
             font-family = "IosevkaTerm NF";
             theme = "light:Catppuccin Latte,dark:Catppuccin Mocha";
             gtk-titlebar-style = "tabs";
             keybind = [
               "shift+enter=text:\\n"
             ]
-            ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
+            ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
               "ctrl+shift+enter=new_split:right"
               "ctrl+shift+d=new_split:down"
               "ctrl+shift+z=toggle_split_zoom"
