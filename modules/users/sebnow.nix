@@ -72,6 +72,11 @@ in
           enable = true;
           type = "fcitx5";
           fcitx5.waylandFrontend = true;
+          # fcitx5 is only here for compose; the GUI config tool pulls in a
+          # large set of KDE Frameworks.
+          fcitx5.fcitx5-with-addons = pkgs.qt6Packages.fcitx5-with-addons.override {
+            withConfigtool = false;
+          };
         };
 
         fonts.fontconfig.enable = true;
