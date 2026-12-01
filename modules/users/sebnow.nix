@@ -10,7 +10,6 @@ in
       {
         imports = [
           homeManager.agentic
-          homeManager.camunda-modeler
           homeManager.catppuccin
           homeManager.fonts
           homeManager.gnome

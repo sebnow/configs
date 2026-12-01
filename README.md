@@ -44,7 +44,6 @@ automatically imported via import-tree.
 | Module            | Purpose                                                                                  |
 | ----------------- | ---------------------------------------------------------------------------------------- |
 | `agentic`         | Claude Code and Pi coding agent setup with custom skills, agents, hooks, and permissions |
-| `camunda-modeler` | Camunda Modeler overlay and desktop entry                                                |
 | `catppuccin`      | Catppuccin theming (system-wide)                                                         |
 | `flake-parts`     | Flake-parts module system plumbing                                                       |
 | `fonts`           | Iosevka Nerd Font installation and fontconfig                                            |
@@ -64,7 +63,6 @@ automatically imported via import-tree.
 
 | Package           | Description                                  |
 | ----------------- | -------------------------------------------- |
-| `camunda-modeler` | Camunda Modeler with token simulation plugin |
 | `pi-coding-agent` | Pi coding agent CLI (from npm)               |
 
 [Nix]: https://nixos.org
