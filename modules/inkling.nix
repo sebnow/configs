@@ -124,6 +124,44 @@ in
             Restart = "on-failure";
           };
         };
+
+        # pi reaches the server through the socket, and starts on it.
+        pi.initialSettings = {
+          defaultProvider = "llama-local";
+          defaultModel = alias;
+          enabledModels = [ "llama-local/${alias}" ];
+        };
+
+        pi.models = {
+          providers.llama-local = {
+            baseUrl = "http://127.0.0.1:${toString port}/v1";
+            api = "openai-completions";
+            apiKey = "none";
+            models = [
+              {
+                id = alias;
+                name = "Inkling 2 Mini (Ora 2.6 bpw, local llama.cpp)";
+                reasoning = true;
+                thinkingLevelMap = {
+                  off = "none";
+                  xhigh = "xhigh";
+                };
+                input = [
+                  "text"
+                  "image"
+                ];
+                contextWindow = 262144;
+                maxTokens = 16384;
+                cost = {
+                  input = 0;
+                  output = 0;
+                  cacheRead = 0;
+                  cacheWrite = 0;
+                };
+              }
+            ];
+          };
+        };
       };
     };
 }
