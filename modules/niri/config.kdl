@@ -110,6 +110,13 @@ binds {
     Mod+B { spawn "zen-browser"; }
     Mod+P { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 
+    // Hex dictation. The GNOME portal can't grab global shortcuts without
+    // gnome-shell, so Hex can't register these itself under niri.
+    Mod+Ctrl+X       hotkey-overlay-title="Toggle dictation" { spawn "hex" "dictation" "toggle"; }
+    Mod+Ctrl+Shift+X hotkey-overlay-title="Toggle dictation without processing" { spawn "hex" "dictation" "toggle" "--raw"; }
+    Mod+Ctrl+V       hotkey-overlay-title="Paste last dictation" { spawn "hex" "paste-last"; }
+    Mod+Ctrl+A       hotkey-overlay-title="Toggle annotation" { spawn "hex" "annotate" "toggle"; }
+
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }

@@ -15,6 +15,7 @@ in
           homeManager.fonts
           homeManager.gnome
           homeManager.go
+          homeManager.hex
           homeManager.ipfs
           homeManager.mdbase-tasknotes
           homeManager.neovim
@@ -23,7 +24,6 @@ in
           homeManager.shell
           homeManager.source-control
           homeManager.terminals
-          homeManager.voxtype
         ];
 
         nixpkgs.config = {
@@ -98,15 +98,9 @@ in
             inherit (inputs.nixgl) packages;
             defaultWrapper = "mesa";
             installScripts = [ "mesa" ];
+            vulkan.enable = true;
           };
         };
       };
-  };
-
-  # NixOS-side account config for sebnow on any NixOS host. The
-  # `input` group grants the evdev access required by voxtype's
-  # global-hotkey daemon.
-  flake.modules.nixos.sebnow = {
-    users.users.sebnow.extraGroups = [ "input" ];
   };
 }
