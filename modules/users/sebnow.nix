@@ -32,9 +32,6 @@ in
               "claude-code"
               "obsidian"
             ];
-          permittedInsecurePackages = [
-            "electron-25.9.0" # Used by Obsidian
-          ];
         };
 
         home.file.".face".source = pkgs.fetchurl {
