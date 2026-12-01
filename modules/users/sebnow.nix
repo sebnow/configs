@@ -16,7 +16,6 @@ in
           homeManager.gnome
           homeManager.go
           homeManager.ipfs
-          homeManager.lore
           homeManager.mdbase-tasknotes
           homeManager.neovim
           homeManager.niri
