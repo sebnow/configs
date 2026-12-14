@@ -31,13 +31,15 @@ in
           inherit sha256;
         };
 
+      # Parakeet v3 covers 25 languages, so other tools can transcribe with
+      # this file instead of keeping a second speech model.
       model = {
-        id = "parakeet_unified_en";
+        id = "parakeet_v3";
         artifact = {
-          repository = "handy-computer/parakeet-unified-en-0.6b-gguf";
-          revision = "7e948f21b7bdbac698d3318db9d350f1096f3b6c";
-          filename = "parakeet-unified-en-0.6b-Q8_0.gguf";
-          sha256 = "4b50b6dd862bf6e346929aaf4f5eaacec003bfa3f56462d6c874b41ef2f38795";
+          repository = "handy-computer/parakeet-tdt-0.6b-v3-gguf";
+          revision = "85ac09ea12fc4b1112fa76810059364bc6adc9de";
+          filename = "parakeet-tdt-0.6b-v3-Q8_0.gguf";
+          sha256 = "5859f77944efcd8eafa23a6350731960b2b55b2203df51f319665c807d802cc7";
         };
       };
 
