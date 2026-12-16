@@ -73,12 +73,14 @@ in
       alias = "qwen4-35b-a3b";
       # The model was trained on 1M tokens of context. Only its 10
       # sparse-attention layers of 40 keep a per-token KV cache, so at q8_0
-      # each 128k of context costs about 1.7 GB, and the MTP draft context
-      # keeps its own copy of the cache. With the draft head on, 128k takes
-      # about 16.5 GB of VRAM including the weights and leaves room for the
-      # desktop on a 20 GB card; 256k fills the card. Without --spec-type
-      # the server is about 30% slower but fits 256k in about 17.5 GB.
-      contextWindow = 131072;
+      # each 128k of context costs about 1.7 GB. The MTP draft head is off:
+      # it keeps a second copy of the KV cache and its speculative decode
+      # crashes the Vulkan backend with a device lost error under load
+      # (ggml-org/llama.cpp#27306), for a speedup that is not worth it.
+      # Without the draft head, 256k of context takes about 17.5 GB of VRAM
+      # including the weights and leaves room for the desktop on the 20 GB
+      # card.
+      contextWindow = 262144;
       serve = pkgs.writeShellApplication {
         name = "qwen4-serve";
         text = ''
@@ -92,8 +94,6 @@ in
             --n-gpu-layers 99 --flash-attn on \
             --ctx-size ${toString contextWindow} --parallel 1 \
             --cache-type-k q8_0 --cache-type-v q8_0 \
-            --spec-type draft-mtp --spec-draft-n-max 2 \
-            --cache-type-k-draft q8_0 --cache-type-v-draft q8_0 \
             --jinja \
             --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 \
             "$@"
