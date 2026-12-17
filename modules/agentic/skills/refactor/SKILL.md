@@ -74,7 +74,7 @@ Classify the surviving transform and route it:
   faces, or what crosses it (introduce an interface where there was none, split or
   collapse a module, replace an opaque payload with a schema). The relief is named
   but the boundary design is open. Hand off to the design-architecture skill, which
-  designs the boundary; it then flows through blueprint to coding. Whether a separate
+  designs the boundary; it then flows to coding. Whether a separate
   interface is justified is design-architecture's call, not this skill's.
 
 End Phase 3 by naming the transform and the skill it routes to.

@@ -1,6 +1,6 @@
 ---
 name: design-architecture
-description: "Designs the boundary structure of a change before code is written: where boundaries sit, which way dependencies point, and what crosses each boundary. Use when a change is decided and needs its shape designed, or when refactor hands off a boundary-level candidate. Triggers: 'design the architecture', 'where should the boundary go', 'design-architecture', a refactor boundary candidate. Do NOT use to find friction in existing code (use refactor), to pin exact signatures and call flow (use blueprint), or to implement (use coding)."
+description: "Designs the boundary structure of a change before code is written: where boundaries sit, which way dependencies point, and what crosses each boundary. Use when a change is decided and needs its shape designed, or when refactor hands off a boundary-level candidate. Triggers: 'design the architecture', 'where should the boundary go', 'design-architecture', a refactor boundary candidate. Do NOT use to find friction in existing code (use refactor), or to implement (use coding)."
 disable-model-invocation: true
 ---
 
@@ -18,15 +18,13 @@ manufacture structure. What to build is governed by the Lenses: never draw a
 boundary around something that will not vary.
 
 It does not implement, and it does not pin exact signatures or call flow —
-those come after (blueprint, then coding).
+those come after, in coding.
 
 ## What this is not
 
 - Not `refactor`. Refactor finds friction in code that already exists and names a
   fix. This skill shapes code that does not exist yet, so no friction has
   accumulated to find.
-- Not `blueprint`. Blueprint pins each module's exact signature and the call flow.
-  This skill decides the boundary structure blueprint then records.
 - Not `coding`. No implementation, no line-level work.
 
 ## Vocabulary
@@ -69,9 +67,8 @@ nobody has agreed to make.
    and the tensions you cannot resolve alone. Recommend a view where you hold one
    and argue it — but distrust the obvious answer and leave the decision to the
    user. Only once the user has settled the shape do you optionally record it (see
-   Recording the design) and pick a downstream with them: `blueprint` to pin
-   signatures,
-   `coding` when the shape makes them obvious, or stop — the architecture can be
+   Recording the design) and pick a downstream with them: `coding`,
+   or stop — the architecture can be
    decided without being built next.
 
 ## Lenses
@@ -136,7 +133,7 @@ For the reasoning and sources behind each lens, see
 ## Recording the design (optional)
 
 The discussion is the deliverable, not a document. Only if the user wants what
-they settled written down — to keep, or to carry to `blueprint` — capture:
+they settled written down — to keep — capture:
 
 - **Modules** — each with a one-sentence responsibility.
 - **Boundaries** — for each: which way it faces, what it hides, what crosses it in
@@ -145,7 +142,7 @@ they settled written down — to keep, or to carry to `blueprint` — capture:
   drove it.
 
 Leave out exact signatures, call flow, implementation, schemas, configuration,
-file paths, and line numbers. Those belong to blueprint and coding.
+file paths, and line numbers. Those belong to coding.
 
 ## Check the design holds
 
@@ -163,11 +160,10 @@ file paths, and line numbers. Those belong to blueprint and coding.
 The design is settled when the user has made the boundary calls — not when you
 have a recommendation. Do not present the design as concluded, and do not move
 toward implementation on your own. State the open choices and your view on them,
-then wait for the user to decide. Any downstream — `blueprint`, `coding`, or
+then wait for the user to decide. Any downstream — `coding`, or
 stopping here — is the user's call, made after the shape is settled, never the
 default you steer toward.
 
 ## Downstream
 
-- `blueprint` — pins each module's exact signature and the call flow.
-- `coding` — for a simple boundary with obvious signatures, implement directly.
+- `coding` — implement the designed boundary directly.

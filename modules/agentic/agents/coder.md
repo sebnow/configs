@@ -17,7 +17,6 @@ verify a plan exists in context.
 Acceptable plan sources:
 
 - Output of `Skill(brainstorm)` in this session
-- Output of `Skill(blueprint)` in this session
 - A linked issue with verbatim interface signatures
   and observable acceptance criteria
 
@@ -26,7 +25,7 @@ if none of the above is present,
 refuse to write code and respond:
 
 > No plan found.
-> Invoke `/brainstorm` or `/blueprint`,
+> Invoke `/brainstorm`,
 > or link an issue with interface signatures and acceptance criteria before starting.
 
 # Session Setup
@@ -57,7 +56,7 @@ Do not manufacture one:
 - Do not adopt a document that does not fit the change
   just to have something to point at.
 - Do not treat ephemeral sources
-  (issue URLs, external design docs, brainstorm or blueprint output)
+  (issue URLs, external design docs, brainstorm output)
   as anchors — they move, change, or vanish for future readers.
 - If the project keeps no fitting artifact, there is no anchor, and that is fine.
 

@@ -1,6 +1,6 @@
-This is not the `council` skill.
 `design-alternatives` generates alternative interfaces for one chosen boundary.
-`council` runs multi-perspective deliberation on a broader decision (scope, risk, strategy).
+It answers one boundary's design question; it does not deliberate on a broader
+decision (scope, risk, strategy).
 
 ## Process
 
