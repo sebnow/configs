@@ -22,8 +22,11 @@ in
       ...
     }:
     let
-      # Qwen4 support (ggml-org/llama.cpp#33626) is newer than the release in
-      # nixpkgs, which is also built without Vulkan.
+      # nixpkgs is built without Vulkan by default, hence the override. The
+      # tag pin below predates the fact that nixpkgs now carries Qwen4 support
+      # (ggml-org/llama.cpp#33626, in v1.1.1): it only keeps the Vulkan fixes
+      # that landed after the tag (#33683, #33705). Drop the pin at the next
+      # nixpkgs bump unless those fixes are still missing from the release.
       llama-cpp = config.lib.nixGL.wrapLean (
         (pkgs.llama-cpp.override { vulkanSupport = true; }).overrideAttrs {
           version = "0-b13019";
