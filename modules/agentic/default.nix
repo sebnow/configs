@@ -107,9 +107,16 @@
           includeGitInstructions = false;
           model = "claude-opus-5-5";
           skillOverrides = {
+            android-widget-builder = "off";
+            built-in-browser = "off";
+            chrome-browser = "off";
+            computer-use = "off";
+            deep-research = "off";
             docs = "off";
             docx = "off";
+            google-workspace = "off";
             import-memory = "off";
+            iphone-widget-builder = "off";
             morning = "off";
             pdf = "off";
             pptx = "off";
